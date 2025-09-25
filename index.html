@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Password Generator & Strength Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background -->
+  <canvas id="stars-canvas" class="bg-layer" aria-hidden="true"></canvas>
+  <div id="bg-nebula" class="bg-layer" aria-hidden="true"></div>
+
+  <div class="shell" role="application">
+    <header class="topbar">
+      <div class="title">
+        <h1>Password Generator & Strength Simulator</h1>
+        <p class="subtitle">Generate strong passwords and visualize how long they'd take to crack</p>
+      </div>
+      <div class="meta">Version 1.0</div>
+    </header>
+
+    <div class="content">
+      <!-- LEFT: Controls / Generator -->
+      <aside class="panel left-panel" aria-label="Controls and generator">
+        <div class="controls">
+          <label class="label" for="passwordInput">Password</label>
+          <input id="passwordInput" type="text" inputmode="text" autocomplete="off" placeholder="Type or paste a password">
+          <div class="row">
+            <button id="generateBtn" type="button">⚡ Generate</button>
+            <button id="simulateBtn" type="button">▶ Simulate</button>
+            <button id="clearBtn" type="button">✖ Clear</button>
+          </div>
+        </div>
+
+        <div class="options">
+          <label><input id="includeUpper" type="checkbox" checked> Include uppercase</label>
+          <label><input id="includeNumbers" type="checkbox" checked> Include numbers</label>
+          <label><input id="includeSymbols" type="checkbox" checked> Include symbols</label>
+          <label>Length:
+            <input id="lengthRange" type="range" min="8" max="32" value="16">
+            <span id="lenLabel">16</span>
+          </label>
+        </div>
+
+        <div class="hint">
+          Tip: Use a long passphrase (3+ words) or a generated random password. Enabling 2FA on your accounts adds extra protection.
+        </div>
+      </aside>
+
+      <!-- CENTER: Orbital Scene + Result -->
+      <main class="panel main-stage" aria-label="Orbital simulation and result">
+        <div class="scene">
+          <div class="decor-planet dec1" aria-hidden="true"></div>
+          <div class="planet-container" id="planetContainer" aria-hidden="false">
+            <div class="planet" id="planet" aria-hidden="true"></div>
+
+            <svg class="orbit-svg" width="520" height="520" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <circle cx="150" cy="150" r="120" stroke="#333" stroke-width="1" fill="none"></circle>
+              <circle id="progressOrbit" cx="150" cy="150" r="120" stroke="#7ef5ff" stroke-width="4" fill="none"
+                stroke-linecap="round" stroke-dasharray="753" stroke-dashoffset="753"></circle>
+            </svg>
+
+            <div class="satellite sat1" data-option="includeNumbers" title="Toggle numbers">🔢</div>
+            <div class="satellite sat2" data-option="includeUpper" title="Toggle uppercase">🔠</div>
+            <div class="satellite sat3" data-option="includeSymbols" title="Toggle symbols">★</div>
+            <div class="satellite sat4" data-option="suggestWords" title="Suggest passphrase">🪐</div>
+          </div>
+
+          <!-- prominent result panel (always visible) -->
+          <section id="resultPanel" class="result-panel" aria-live="polite" aria-atomic="true">
+            <div id="resultBadge" class="result-badge">Awaiting input</div>
+            <div id="crackTime" class="crack-time">Enter or generate a password to analyze</div>
+          </section>
+        </div>
+      </main>
+
+      <!-- RIGHT: Logs -->
+      <aside class="panel right-panel" aria-label="Attack logs">
+        <div class="log-header">
+          <div class="lh-title">Attack Log</div>
+          <div class="lh-sub">Step-by-step simulation</div>
+        </div>
+        <div id="logArea" class="log-area" role="log" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <footer class="footer">Made with care • Orbital Lab</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
